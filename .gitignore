@@ -10,7 +10,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 build/
+build_temp/
 dist/
+standalone_test/
 *.egg-info/
 .venv/
 .workbuddy/
