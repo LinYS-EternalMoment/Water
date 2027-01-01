@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.wbc
+*.exe
+*.obj
+*.o
+*.beam
+*.class
+*.jar
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+.workbuddy/

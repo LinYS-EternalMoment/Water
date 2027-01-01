@@ -1,0 +1,22 @@
+// Water example: Fibonacci + short-circuit idiom
+fn fib(n) {
+    let a = 0;
+    let b = 1;
+    for (let i = 0; i < n; i += 1) {
+        let t = a + b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+fn check(n) {
+    let positive = n > 0 and n < 50;
+    if positive {
+        println("in range");
+    }
+    return positive;
+}
+
+println(fib(10));
+check(10);
