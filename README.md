@@ -57,6 +57,28 @@ Traditional output for the same function is 76 lines of `v0 = 0; loc_1 = v0; ...
 
 ---
 
+## Standalone Windows executable (no Python required)
+
+Download **`water.exe`** (8.1 MB) from the [v1.0.0 Release](https://github.com/LinYS-EternalMoment/Water/releases/tag/v1.0.0):
+
+```
+https://github.com/LinYS-EternalMoment/Water/releases/download/v1.0.0/water.exe
+```
+
+Put it anywhere and run it directly — all commands work identically:
+
+```bat
+water.exe --version
+water.exe compile examples\fibonacci.water --strip -o fib.wbc
+water.exe verify examples\fibonacci.water
+water.exe compare fib.wbc
+water.exe decompile fib.wbc --mode wt --target python
+```
+
+In the source checkout, `water.bat` (CLI passthrough) and `run.bat` (interactive menu)
+are also provided for double-click use. To rebuild `water.exe`:
+`python -m PyInstaller --onefile --console --clean --collect-submodules water water_entry.py`.
+
 ## Quick start
 
 ```bash
