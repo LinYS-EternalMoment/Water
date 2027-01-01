@@ -358,6 +358,9 @@ def interactive() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     passed = list(sys.argv[1:] if argv is None else argv)
+    if passed and passed[0] == "--gui":
+        from .gui import main as gui_main
+        return gui_main(passed[1:])
     if not passed and sys.stdin.isatty():
         return interactive()
     parser = build_parser()

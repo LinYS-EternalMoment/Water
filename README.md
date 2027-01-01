@@ -57,18 +57,46 @@ Traditional output for the same function is 76 lines of `v0 = 0; loc_1 = v0; ...
 
 ---
 
-## Standalone Windows executable (no Python required)
+## Windows GUI + Setup installer (recommended)
 
-Download **`water.exe`** (8.1 MB) from the [v1.0.0 Release](https://github.com/LinYS-EternalMoment/Water/releases/tag/v1.0.0):
+Download **`Water-Setup.exe`** from the [v1.1.0 Release](https://github.com/LinYS-EternalMoment/Water/releases/tag/v1.1.0):
 
 ```
-https://github.com/LinYS-EternalMoment/Water/releases/download/v1.0.0/water.exe
+https://github.com/LinYS-EternalMoment/Water/releases/download/v1.1.0/Water-Setup.exe
 ```
 
-Put it anywhere and run it directly — all commands work identically:
+The installer lets you choose the install folder and tick optional integrations:
+
+- Create desktop shortcut
+- Create Start Menu folder (`Water` GUI + CLI)
+- Add right-click menu entries (`Decompile with Water WT` / `Compile with Water`)
+- Associate `.wbc` files with Water GUI
+- Add install folder to user `PATH` (with a `water` command shim)
+- Create Windows registry uninstall entry (Add / Remove Programs)
+- Launch Water after installation
+
+No administrator rights required (installs per user, defaults to `%LOCALAPPDATA%\Water`).
+Uninstalling is handled by `Water-Uninstall.exe` installed alongside the app.
+
+### Desktop GUI (`Water.exe`)
+
+A dark-themed tkinter desktop application with 9 views: **WT Decompile**, **Traditional**,
+**Compare** (side-by-side), **Compile**, **Verify**, **Run VM**, **Disassembler**,
+**Languages** and **About WT**. It includes syntax-highlighted code with line numbers,
+target-language chips (Python/C/JS/Rust/Go/Java/Water), live quality metric cards and
+file association support (pass a file path to open it directly).
+
+### Portable executables (no Python required)
+
+| File | Description |
+|---|---|
+| `Water-Setup.exe` | Full installer with option checkboxes (38 MB) |
+| `Water.exe` | Portable GUI (12 MB) |
+| `water.exe` | Portable command-line tool (8.1 MB) |
 
 ```bat
 water.exe --version
+water.exe --gui
 water.exe compile examples\fibonacci.water --strip -o fib.wbc
 water.exe verify examples\fibonacci.water
 water.exe compare fib.wbc
@@ -76,8 +104,13 @@ water.exe decompile fib.wbc --mode wt --target python
 ```
 
 In the source checkout, `water.bat` (CLI passthrough) and `run.bat` (interactive menu)
-are also provided for double-click use. To rebuild `water.exe`:
-`python -m PyInstaller --onefile --console --clean --collect-submodules water water_entry.py`.
+are also provided for double-click use. Rebuild commands:
+
+```bat
+python -m PyInstaller --onefile --windowed --collect-submodules water gui_entry.py
+python -m PyInstaller --onefile --console --collect-submodules water water_entry.py
+python -m PyInstaller --onefile --windowed --collect-submodules water --add-data "...\gui;gui" --add-data "...\cli;cli" setup_entry.py
+```
 
 ## Quick start
 

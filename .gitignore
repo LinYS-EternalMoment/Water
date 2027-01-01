@@ -13,6 +13,7 @@ build/
 build_temp/
 dist/
 standalone_test/
+installer_assets/
 *.egg-info/
 .venv/
 .workbuddy/
