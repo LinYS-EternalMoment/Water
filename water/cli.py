@@ -286,11 +286,101 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv: list[str] | None = None) -> int:
+def interactive() -> int:
+    """Double-click / no-argument launcher: stays open until the user quits."""
     parser = build_parser()
-    args = parser.parse_args(argv)
+    while True:
+        print("=" * 60)
+        print(f"  Water {__version__} - Compiler + WT Semantic Decompiler")
+        print("=" * 60)
+        print("  1  Compile source -> .wbc (stripped)")
+        print("  2  Compare traditional vs WT on a .wbc")
+        print("  3  Verify round-trip equivalence on a source file")
+        print("  4  WT decompile a .wbc to Python")
+        print("  5  Traditional decompile a .wbc (goto soup)")
+        print("  6  Run a .wbc on the Water VM")
+        print("  7  Disassemble a .wbc")
+        print("  8  List supported languages / toolchains")
+        print("  9  Explain the WT pipeline")
+        print("  0  Exit")
+        print()
+        try:
+            choice = input("Select [0-9]: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        if choice == "0":
+            return 0
+        menu = {
+            "1": ("compile", "Source file path: "),
+            "2": ("compare", ".wbc file path: "),
+            "3": ("verify", "Source file path: "),
+            "4": ("decompile", ".wbc file path: "),
+            "5": ("decompile", ".wbc file path: "),
+            "6": ("run", ".wbc file path: "),
+            "7": ("disasm", ".wbc file path: "),
+            "8": ("langs", None),
+            "9": ("wt-info", None),
+        }
+        if choice not in menu:
+            print("Invalid choice.\n")
+            continue
+        cmd, prompt = menu[choice]
+        argv = [cmd]
+        if prompt:
+            try:
+                target = input(prompt).strip().strip('"')
+            except (EOFError, KeyboardInterrupt):
+                print()
+                return 0
+            if not target:
+                print("No file entered.\n")
+                continue
+            argv.append(target)
+            if choice == "1":
+                argv += ["--strip"]
+            elif choice == "4":
+                argv += ["--mode", "wt", "--target", "python"]
+            elif choice == "5":
+                argv += ["--mode", "traditional"]
+        try:
+            args = parser.parse_args(argv)
+            args.func(args)
+        except (bc.WaterError, vm.WaterRuntimeError, ValueError, OSError, SystemExit) as exc:
+            print(f"water: error: {exc}")
+        print()
+        if sys.stdin.isatty():
+            try:
+                input("Press Enter to continue...")
+            except (EOFError, KeyboardInterrupt):
+                return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    passed = list(sys.argv[1:] if argv is None else argv)
+    if not passed and sys.stdin.isatty():
+        return interactive()
+    parser = build_parser()
+    if not passed:
+        parser.print_help()
+        return 0
     try:
-        return args.func(args)
+        args = parser.parse_args(passed)
+        code = args.func(args)
+        # Keep the console visible when a frozen exe was double-clicked with a
+        # file dragged onto it, or when it exited with an error.
+        if getattr(sys, "frozen", False) and sys.stdin.isatty() and (
+                len(passed) == 1 or code != 0):
+            try:
+                input("\nPress Enter to exit...")
+            except (EOFError, KeyboardInterrupt):
+                pass
+        return code
     except (bc.WaterError, vm.WaterRuntimeError, ValueError, OSError) as exc:
         print(f"water: error: {exc}", file=sys.stderr)
+        if getattr(sys, "frozen", False) and sys.stdin.isatty():
+            try:
+                input("\nPress Enter to exit...")
+            except (EOFError, KeyboardInterrupt):
+                pass
         return 1
