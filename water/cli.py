@@ -111,14 +111,14 @@ def cmd_compare(args: argparse.Namespace) -> int:
                           "line_reduction_pct": c["line_reduction_pct"]}, indent=2))
         return 0
     t, w = c["traditional"], c["wt"]
-    print("┌──────────────────────────────┬────────────┬────────────┐")
-    print("│ metric                       │ traditional│ WT         │")
-    print("├──────────────────────────────┼────────────┼────────────┤")
+    print("+------------------------------+------------+------------+")
+    print("| metric                       | traditional| WT         |")
+    print("+------------------------------+------------+------------+")
     for label, k in [("lines of code", "lines"), ("numbered temporaries", "temps"),
                      ("goto statements", "gotos"), ("redundant copies", "redundant_copies"),
                      ("structured blocks", "structures")]:
-        print(f"│ {label:<28} │ {t.get(k, 0):>10} │ {w.get(k, 0):>10} │")
-    print("└──────────────────────────────┴────────────┴────────────┘")
+        print(f"| {label:<28} | {t.get(k, 0):>10} | {w.get(k, 0):>10} |")
+    print("+------------------------------+------------+------------+")
     print(f"  WT reduces code volume by {c['line_reduction_pct']}%  |  "
           f"for-loops recovered: {w['for_loops']}  |  "
           f"SSA phis resolved: {w['phis_recovered']}  |  "
@@ -180,7 +180,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def cmd_langs(args: argparse.Namespace) -> int:
-    print(f"Water v{__version__} — {len(langs.DIALECTS)} built-in syntax dialects, "
+    print(f"Water v{__version__} - {len(langs.DIALECTS)} built-in syntax dialects, "
           f"{len(langs.TOOLCHAINS)} registered toolchains\n")
     print("DIALECTS (compile to WBC and run on Water VM, full WT decompilation):")
     print("  " + ", ".join(sorted(langs.DIALECTS)))
@@ -197,7 +197,7 @@ def cmd_langs(args: argparse.Namespace) -> int:
 
 
 def cmd_wt_info(args: argparse.Namespace) -> int:
-    print(f"""WT Decompilation Engine — Water v{__version__}
+    print(f"""WT Decompilation Engine - Water v{__version__}
 
 WT is not a linear sweep with cleanup. It is a seven-stage semantic lifting
 pipeline that reconstructs the *intent* of the program from stripped bytecode:
@@ -232,7 +232,7 @@ Comparing the two on the same .wbc is a reproducible quality benchmark.
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="water", description="Water — compiler + WT decompilation engine")
+    p = argparse.ArgumentParser(prog="water", description="Water - compiler + WT decompilation engine")
     p.add_argument("-V", "--version", action="version", version=f"Water {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
