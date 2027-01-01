@@ -92,16 +92,21 @@ file association support (pass a file path to open it directly).
 |---|---|
 | `Water-Setup.exe` | Full installer with option checkboxes (38 MB) |
 | `Water.exe` | Portable GUI (12 MB) |
-| `water.exe` | Portable command-line tool (8.1 MB) |
+| `water-cli.exe` | Portable command-line tool (8.1 MB) |
 
 ```bat
-water.exe --version
-water.exe --gui
-water.exe compile examples\fibonacci.water --strip -o fib.wbc
-water.exe verify examples\fibonacci.water
-water.exe compare fib.wbc
-water.exe decompile fib.wbc --mode wt --target python
+water-cli.exe --version
+water-cli.exe --gui
+water-cli.exe compile examples\fibonacci.water --strip -o fib.wbc
+water-cli.exe verify examples\fibonacci.water
+water-cli.exe compare fib.wbc
+water-cli.exe decompile fib.wbc --mode wt --target python
 ```
+
+> The earlier [v1.0.0 Release](https://github.com/LinYS-EternalMoment/Water/releases/tag/v1.0.0)
+> still hosts the CLI under the name `water.exe`. GitHub treats filenames
+> case-insensitively within a release, so v1.1.0 names the CLI `water-cli.exe`
+> alongside the GUI `Water.exe`.
 
 In the source checkout, `water.bat` (CLI passthrough) and `run.bat` (interactive menu)
 are also provided for double-click use. Rebuild commands:
