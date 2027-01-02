@@ -185,7 +185,10 @@ class Emitter:
             self.types = a.types
             lines.append(self.signature(a))
             self._block(a.body, 1, lines)
-            lines.append("}")
+            # Python uses indentation; emitting a C-style closing brace made
+            # otherwise recovered source syntactically invalid.
+            if self.target != "python":
+                lines.append("}")
             lines.append("")
         return "\n".join(lines).rstrip() + "\n"
 

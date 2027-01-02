@@ -144,6 +144,11 @@ println(sign(-3));
         a = wt.decompile_wt(mod)[0]
         self.assertEqual(a.types.get("loc_0"), "int")
         self.assertEqual(a.return_type, "int")
+    def test_python_emission_is_valid_syntax(self):
+        mod = compile_source('fn fact(n) { let r = 1; for i in range(2, n + 1) { r *= i; } return r; }\nprintln(fact(5));', strip_symbols=True)
+        text = emit.Emitter('python').emit(mod)
+        self.assertNotIn('\n}', text)
+        compile(text, '<wt-python>', 'exec')
 
 
 if __name__ == "__main__":
